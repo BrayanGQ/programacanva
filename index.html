@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrawBoard Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header profesional -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>DrawBoard</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="project-info">
+                <span class="project-name">Proyecto sin título</span>
+                <span class="save-status">Guardado localmente</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="exportBtn">Exportar</button>
+            <button class="header-btn primary" id="saveProjectBtn">Guardar</button>
+        </div>
+    </header>
+
+    <!-- Workspace principal -->
+    <main class="workspace">
+        <!-- Sidebar izquierda - Herramientas -->
+        <aside class="sidebar-left">
+            <div class="tool-section">
+                <div class="section-title">Herramientas</div>
+                <div class="tool-grid">
+                    <button class="tool-item active" data-tool="brush" title="Pincel (B)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 19L8 23L1 16L5 12L12 19Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M18 13L21 10L11 0L8 3L18 13Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="tool-item" data-tool="rectangle" title="Rectángulo (R)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="tool-item" data-tool="circle" title="Círculo (C)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="tool-item" data-tool="line" title="Línea (L)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17L17 7" stroke="currentColor" stroke-width="2"/>
+                            <path d="M17 17H17.01" stroke="currentColor" stroke-width="2"/>
+                            <path d="M7 7H7.01" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="tool-item" data-tool="text" title="Texto (T)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <polyline points="4,7 4,4 20,4 20,7" stroke="currentColor" stroke-width="2"/>
+                            <line x1="9" y1="20" x2="15" y2="20" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="tool-item" data-tool="eraser" title="Borrador (E)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 20H8L2.5 14.5C2.1 14.1 2.1 13.5 2.5 13.1L8.9 6.7C9.3 6.3 9.9 6.3 10.3 6.7L17.3 13.7C17.7 14.1 17.7 14.7 17.3 15.1L11 21.4" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">Propiedades</div>
+                <div class="property-group">
+                    <label class="property-label">Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="colorPicker" value="#2563eb">
+                        <div class="color-display"></div>
+                    </div>
+                </div>
+                
+                <div class="property-group">
+                    <label class="property-label">Grosor</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="brushSize" min="1" max="50" value="3" class="slider">
+                        <span class="slider-value" id="sizeDisplay">3px</span>
+                    </div>
+                </div>
+                
+                <div class="property-group">
+                    <label class="property-label">Opacidad</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="opacitySlider" min="0" max="100" value="100" class="slider">
+                        <span class="slider-value" id="opacityDisplay">100%</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área de canvas central -->
+        <section class="canvas-area">
+            <div class="canvas-toolbar">
+                <div class="zoom-controls">
+                    <button class="zoom-btn" id="zoomOut">−</button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="zoom-btn" id="zoomIn">+</button>
+                </div>
+                
+                <div class="canvas-actions">
+                    <button class="action-btn" id="undoBtn" title="Deshacer (Ctrl+Z)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 7V13H9" stroke="currentColor" stroke-width="2"/>
+                            <path d="M3 13L21 13C21 8 17 4 12 4L3 7" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn" id="redoBtn" title="Rehacer (Ctrl+Y)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 7V13H15" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 13L3 13C3 8 7 4 12 4L21 7" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn" id="clearBtn" title="Limpiar canvas">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 6H5H21" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 6V4C8 3.4 8.4 3 9 3H15C15.6 3 16 3.4 16 4V6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <div class="canvas-wrapper">
+                    <canvas id="canvas" width="1200" height="800"></canvas>
+                    <div class="canvas-overlay" id="canvasOverlay"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sidebar derecha - Capas y assets -->
+        <aside class="sidebar-right">
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="layers">Capas</button>
+                <button class="tab-btn" data-tab="assets">Assets</button>
+            </div>
+            
+            <div class="tab-content active" id="layers-panel">
+                <div class="layers-header">
+                    <span class="panel-title">Capas</span>
+                    <button class="add-layer-btn" id="addLayerBtn">+</button>
+                </div>
+                <div class="layers-list">
+                    <div class="layer-item active">
+                        <div class="layer-preview"></div>
+                        <span class="layer-name">Capa 1</span>
+                        <div class="layer-controls">
+                            <button class="layer-visibility">👁</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="assets-panel">
+                <div class="assets-header">
+                    <span class="panel-title">Recursos</span>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <button class="upload-btn" id="uploadBtn">📁</button>
+                </div>
+                <div class="assets-grid">
+                    <div class="asset-placeholder">
+                        <span>Arrastra imágenes aquí</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Status bar -->
+    <footer class="status-bar">
+        <div class="status-left">
+            <span class="canvas-info">1200 × 800 px</span>
+            <span class="cursor-pos" id="cursorPos">x: 0, y: 0</span>
+        </div>
+        <div class="status-right">
+            <span class="tool-info" id="toolInfo">Pincel seleccionado</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
